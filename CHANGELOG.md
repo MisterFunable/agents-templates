@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 - One Version of Each Meta Template
+
+- `AGENTS_TEMPLATE.md` and `AGENTS_CLAUDE_MD.md` now hold the V2 text, plus the parts of V1 that V2 had dropped: questions to ask first, the test with a task, and common problems
+- Removed the `_V2` files and the three documents that compared or migrated between versions (`TEMPLATE_V2_MIGRATION.md`, `CLAUDE_MD_V2_COMPARISON.md`, `V2_IMPROVEMENTS_SUMMARY.md`). They remain in git history
+
 ## 2026-01-24 - Major Update: Claude Code Integration & Prompt Templates
 
 ### New Files Created

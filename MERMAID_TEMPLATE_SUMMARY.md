@@ -2,7 +2,7 @@
 
 **Date:** February 13, 2026
 **Template:** AGENTS_MERMAID.md
-**Methodology:** AGENTS_TEMPLATE_V2.md (optimized approach)
+**Methodology:** AGENTS_TEMPLATE.md (optimized approach)
 
 ## Summary
 
@@ -685,7 +685,6 @@ AGENTS_MERMAID.md successfully demonstrates V2 template creation principles:
 
 ## See Also
 
-- AGENTS_TEMPLATE_V2.md - Methodology used to create this template
+- AGENTS_TEMPLATE.md - Methodology used to create this template
 - AGENTS_MERMAID.md - The template itself
 - examples/mermaid-sample/ - Comprehensive example project
-- V2_IMPROVEMENTS_SUMMARY.md - Overview of V2 repository improvements

@@ -2,7 +2,7 @@
 
 **Date:** February 13, 2026
 **Template:** AGENTS_EKS_WEBAPP.md
-**Methodology:** AGENTS_TEMPLATE_V2.md
+**Methodology:** AGENTS_TEMPLATE.md
 
 ## Summary
 
@@ -788,7 +788,6 @@ AGENTS_EKS_WEBAPP.md successfully demonstrates V2 template creation for containe
 
 ## See Also
 
-- AGENTS_TEMPLATE_V2.md - Methodology used to create this template
+- AGENTS_TEMPLATE.md - Methodology used to create this template
 - AGENTS_EKS_WEBAPP.md - The template itself
 - examples/eks-webapp-sample/ - Complete working example
-- V2_IMPROVEMENTS_SUMMARY.md - Overview of V2 repository improvements

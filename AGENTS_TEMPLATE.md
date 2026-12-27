@@ -1,821 +1,688 @@
 # AGENTS_TEMPLATE.md
 
-Instructions for AI models creating new AGENTS template files.
+Instructions for AI models creating AGENTS_*.md template files.
 
-Use this when asked to create a new template for a specific project type or domain.
+## Template Purpose
 
-## Process Overview
+AGENTS_*.md files guide AI models to follow consistent patterns when building projects. They encode domain expertise as actionable instructions.
 
-Creating a template requires 4 phases:
+**Core principle:** Maximum effectiveness in minimum lines.
 
-1. **Research** - Gather information about the domain
-2. **Question** - Clarify requirements and scope
-3. **Structure** - Define template sections
-4. **Write** - Create guidelines with examples
-5. **Validate** - Test for completeness and clarity
+**Target metrics:**
+- Length: 250-350 lines (hard max: 400)
+- Examples: 1-2 per major concept (not 4-6)
+- Read time: <10 minutes
+- AI processing: <1 second per lookup
 
-## Phase 1: Research
+## Mandatory Template Structure
 
-Before writing any guidelines, research the domain.
-
-### Required Research Steps
-
-**1. Web search for current practices:**
-
-```
-Search: "[TOPIC] project structure best practices 2024"
-Search: "[TOPIC] common mistakes and anti-patterns"
-Search: "[TOPIC] getting started tutorial"
-```
-
-**2. Find real-world examples:**
-
-```
-Search: "popular [TOPIC] projects on GitHub"
-Look for: Project structure, file organization, naming conventions
-```
-
-**3. Identify standard tools:**
-
-```
-What do most projects use?
-- Build tools
-- Testing frameworks
-- Package managers
-- Linters/formatters
-```
-
-**4. Check for official style guides:**
-
-```
-Search: "[LANGUAGE/FRAMEWORK] official style guide"
-Search: "[LANGUAGE/FRAMEWORK] community conventions"
-```
-
-### What to Extract from Research
-
-| Information Type | What to Capture | Example |
-|-----------------|-----------------|---------|
-| Project structure | Standard directory layout | `src/`, `tests/`, `docs/` |
-| Naming conventions | Files, functions, classes | camelCase, PascalCase, snake_case |
-| Standard tools | Default/recommended tools | pytest, jest, cargo |
-| Common patterns | Repeating code structures | Singleton, Factory, Module pattern |
-| Anti-patterns | Frequently made mistakes | Global state, tight coupling |
-
-### Research Validation
-
-Before moving to Phase 2, ensure you have:
-
-- [ ] At least 3 real-world project examples
-- [ ] Standard directory structure identified
-- [ ] Common tool choices documented
-- [ ] 5+ anti-patterns discovered
-- [ ] Official or widely-accepted style guide (if exists)
-
-## Phase 2: Question
-
-Ask clarifying questions to scope the template properly.
-
-### Critical Questions to Ask
-
-**Scope and boundaries:**
-```
-- Is this for [specific framework] or general [domain]?
-- Should this cover deployment/infrastructure or just development?
-- Is this for beginners or experienced developers?
-- What size projects? (scripts, small apps, large systems)
-```
-
-**Tool preferences:**
-```
-- Any specific tools you prefer? (or should I use most common ones?)
-- Programming language version to target?
-- Development environment (local, containerized, cloud)?
-```
-
-**Integration with existing templates:**
-```
-- Does this overlap with existing templates? (check repo)
-- Should this reference other templates?
-- Is this a standalone or supplementary template?
-```
-
-**Constraints:**
-```
-- Any anti-patterns you specifically want called out?
-- Patterns you specifically want mandated?
-- Length preference? (standard is 250-300 lines)
-```
-
-### Question Framework
-
-Use this template when asking:
-
-> I'm creating AGENTS_[TYPE].md for [PURPOSE]. Before I start, I need to clarify:
->
-> **Scope:**
-> - [Question about scope]
->
-> **Tools:**
-> - [Question about tooling]
->
-> **Integration:**
-> - [Question about existing templates]
->
-> While you answer, I'll research [list what you'll search for].
-
-### Decision Rules When Questions Go Unanswered
-
-If user doesn't answer or says "decide for me":
-
-1. **Use most popular tools** - Go with community defaults
-2. **Target intermediate users** - Not too basic, not too advanced
-3. **Cover core development only** - Skip deployment unless essential
-4. **Check for overlaps** - Review existing templates, don't duplicate
-5. **Use standard length** - Aim for 250-300 lines
-
-## Phase 3: Structure
-
-Define the template sections based on research and answers.
-
-### Required Sections
-
-Every template MUST have:
+Every template MUST include these 6 sections:
 
 ```markdown
 # AGENTS_[TYPE].md
 
-Instructions for AI models working on [TYPE] projects.
+## [Domain] Structure
+[Directory tree + brief annotations]
 
-## Project Structure
-(Directory layout with explanations)
-
-## [Core Aspect 1]
-(Primary guidelines - usually naming, file organization, or architecture)
-
-## [Core Aspect 2]
-(Secondary guidelines - usually code style, patterns, or tooling)
-
-## [Additional aspects as needed]
-(Configuration, testing, error handling, security, etc.)
+## Core [Domain] Patterns (2-4 subsections)
+[Key concepts with 1 example each]
 
 ## Anti-Patterns
-| Don't | Do |
-(Common mistakes and fixes)
+[Don't | Do table: 6-10 items]
 
 ## Quick Reference
-| Aspect | Standard |
-(Summary table of key decisions)
+[Aspect | Standard table]
 
 ## When Working on [TYPE] Projects
-(Checklist of essential practices)
+[Checklist: 5-10 essential practices]
+
+## See Also
+[Links to 2-4 related templates]
 ```
 
-### Section Planning Template
+**Section order is mandatory.** This creates consistency across all templates.
 
-Before writing, fill this out:
+## Section Guidelines
+
+### 1. Project Structure Section
+
+**Format:**
 
 ```
-TEMPLATE: AGENTS_[TYPE].md
-
-CORE SECTIONS (choose 3-5):
-1. [Most important aspect] - covers [what]
-2. [Second most important] - covers [what]
-3. [Third aspect] - covers [what]
-4. [Optional fourth] - covers [what]
-5. [Optional fifth] - covers [what]
-
-ANTI-PATTERNS (list 8-12):
-- [Pattern 1]: [Why it's bad]
-- [Pattern 2]: [Why it's bad]
-...
-
-KEY DECISIONS (for Quick Reference):
-- [Aspect]: [Standard choice]
-- [Aspect]: [Standard choice]
-...
-
-EXAMPLES NEEDED (minimum 5):
-- [Example of what]
-- [Example of what]
-...
+[project-name]/
+├── [dir]/          # [1-3 word purpose]
+├── [dir]/          # [1-3 word purpose]
+└── [dir]/          # [1-3 word purpose]
 ```
-
-### Section Ordering Rules
-
-1. **Start with structure** - Always begin with project layout
-2. **Most to least important** - Core patterns before edge cases
-3. **Related topics together** - Group related concerns
-4. **End with reference material** - Anti-patterns, Quick Reference, Checklist
-
-## Phase 4: Write
-
-Write the template following strict guidelines.
-
-### Writing Rules
-
-**1. Be specific, not vague:**
-
-```markdown
-# Bad - vague
-Use good naming conventions for your variables.
-
-# Good - specific
-Variables: snake_case, Classes: PascalCase, Constants: UPPER_SNAKE
-```
-
-**2. Show code examples:**
-
-```markdown
-# Bad - no example
-Handle errors appropriately in API calls.
-
-# Good - with example
-```python
-try:
-    response = requests.get(url, timeout=10)
-    response.raise_for_status()
-except requests.Timeout:
-    logger.error(f"Request to {url} timed out")
-    return None
-```
-```
-
-**3. Use tables for comparisons:**
-
-```markdown
-# Bad - prose
-You should use environment variables for secrets, not hardcoded values.
-API keys should never be committed. Use config files for settings.
-
-# Good - table
-| Type | Storage Method |
-|------|----------------|
-| Secrets (API keys) | Environment variables |
-| Configuration | Config files (YAML/TOML) |
-| Constants | Code (committed) |
-```
-
-**4. Give defaults with escape hatches:**
-
-```markdown
-# Bad - too prescriptive
-Always use PostgreSQL for databases. Never use SQLite.
-
-# Good - default with flexibility
-Use PostgreSQL for production databases.
-For local development or simple projects, SQLite is acceptable.
-```
-
-**5. Cover 90%, acknowledge exceptions:**
-
-```markdown
-# Bad - trying to cover everything
-Use named exports unless you're exporting a single function from a
-file, but if that file might export more in the future, use named
-exports anyway, however if...
-
-# Good - simple rule with exception note
-Use named exports for all functions and components.
-Exception: Single-purpose utility files can use default exports.
-```
-
-### Code Example Requirements
-
-**Every code example must:**
-
-1. Be syntactically correct
-2. Be copy-paste ready
-3. Show realistic use case
-4. Include necessary imports
-5. Demonstrate the guideline clearly
-
-**Example structure:**
-
-```markdown
-## Error Handling
-
-Catch specific exceptions, not broad catches:
-
-```python
-import logging
-
-# Good
-try:
-    data = json.loads(response)
-except json.JSONDecodeError as e:
-    logging.error(f"Invalid JSON: {e}")
-    return None
-
-# Bad - too broad
-try:
-    data = json.loads(response)
-except Exception:
-    return None
-```
-```
-
-### Anti-Patterns Section
-
-Structure: **Don't | Do** table
 
 **Rules:**
-- List 8-12 most common mistakes
-- Be specific (not "bad naming" but "single-letter variables")
-- Provide the correct alternative
-- Order by impact (most harmful first)
 
-**Template:**
+| Do | Don't |
+|----|-------|
+| Show 2-3 levels max | Deep nesting (4+ levels) |
+| Annotate non-obvious directories | Explain standard dirs (tests/) |
+| Keep annotations to 1-5 words | Write full sentences as annotations |
+| Include 6-12 directories total | Show every directory or too few |
+
+**Example:**
+
+```markdown
+## Python Project Structure
+
+```
+project-name/
+├── src/
+│   ├── core/       # Business logic
+│   ├── api/        # HTTP endpoints
+│   └── db/         # Database layer
+├── tests/
+│   ├── unit/       # Fast, isolated
+│   └── integration/# With real dependencies
+└── docs/           # Architecture decisions
+```
+```
+
+### 2. Core Patterns Section
+
+**Structure: 2-4 subsections, each with 1 example**
+
+```markdown
+## Core [Domain] Patterns
+
+### Pattern Name
+
+[2-3 sentences explaining the pattern]
+
+```[language]
+# [1-line description of example]
+[5-15 lines of code]
+```
+
+[Optional: 1 sentence about when to use or not use]
+```
+
+**Efficiency rules:**
+
+- **One example per concept** (not multiple variants)
+- **5-15 lines of code** (not 30-50 line functions)
+- **Show, don't explain** (code > prose)
+- **Reference, don't duplicate** (link to AGENTS_COMMON.md for shared patterns)
+
+**Good example:**
+
+```markdown
+### Error Handling
+
+Raise specific exceptions, catch at boundaries.
+
+```python
+# Service layer - raise specific errors
+def get_user(user_id: str) -> User:
+    if not user_id:
+        raise ValueError("user_id required")
+    user = db.get(user_id)
+    if not user:
+        raise NotFoundError(f"User {user_id} not found")
+    return user
+
+# API layer - catch and format
+@app.get("/users/{user_id}")
+def get_user_endpoint(user_id: str):
+    try:
+        return get_user(user_id)
+    except NotFoundError as e:
+        return {"error": str(e)}, 404
+```
+
+Services raise, APIs catch and format responses.
+```
+
+**Bad example (too verbose):**
+
+```markdown
+### Error Handling
+
+Error handling is crucial in any application. You should use exceptions to signal
+errors and handle them at appropriate boundaries. Let me show you several approaches:
+
+**Approach 1: Simple exceptions**
+
+```python
+def get_user(user_id):
+    if not user_id:
+        raise ValueError("user_id is required")
+```
+
+**Approach 2: Custom exceptions**
+
+```python
+class UserNotFoundError(Exception):
+    pass
+
+def get_user(user_id):
+    user = db.query(...)
+    if not user:
+        raise UserNotFoundError(f"User {user_id} not found")
+```
+
+**Approach 3: Error codes**
+
+```python
+class AppError(Exception):
+    def __init__(self, message, code):
+        self.message = message
+        self.code = code
+
+def get_user(user_id):
+    # ... implementation
+```
+
+You can choose any of these approaches based on your needs. The key is consistency.
+```
+
+**Problem:** 3 examples for same concept, vague guidance ("choose based on needs").
+
+### 3. Anti-Patterns Section
+
+**Format: Don't | Do table**
 
 ```markdown
 ## Anti-Patterns
 
 | Don't | Do |
 |-------|-----|
-| [Specific bad pattern] | [Specific good pattern] |
-| [Another mistake] | [Correct approach] |
-| [Common error] | [Right way] |
+| [Specific bad practice] | [Specific good practice] |
+| [Specific bad practice] | [Specific good practice] |
+...
 ```
 
-### Quick Reference Section
+**Guidelines:**
 
-Structure: **Aspect | Standard** table
+- **6-10 items** (not 12-15)
+- **Domain-specific** (not generic programming advice)
+- **Actionable** ("Use X" not "avoid bad practices")
+- **Concrete** ("Use snake_case" not "use good naming")
 
-**Rules:**
-- Summarize key decisions from the template
-- One line per decision
-- Cover tooling, structure, and patterns
-- User can scan this in 30 seconds
+**Good examples:**
 
-**Template:**
+```markdown
+| Don't | Do |
+|-------|-----|
+| Use `dict` for configuration | Use Pydantic `BaseSettings` with validation |
+| Call database from templates | Pass data via context in views |
+| Catch all exceptions silently | Catch specific exceptions, log or re-raise |
+| Store secrets in code | Use environment variables or secret managers |
+```
+
+**Bad examples (too generic):**
+
+```markdown
+| Don't | Do |
+|-------|-----|
+| Write bad code | Write good code |
+| Make mistakes | Be careful |
+| Use outdated practices | Use modern approaches |
+| Ignore best practices | Follow best practices |
+```
+
+### 4. Quick Reference Section
+
+**Format: Aspect | Standard table**
 
 ```markdown
 ## Quick Reference
 
 | Aspect | Standard |
 |--------|----------|
-| Project structure | [Structure choice] |
-| Package manager | [Tool name] |
-| Testing framework | [Tool name] |
-| Code style | [Style guide or rules] |
-| [Other key aspect] | [Standard choice] |
+| [Decision point] | [Specific choice] |
+| [Tool/framework] | [Which one and why] |
+...
 ```
 
-### Checklist Section
+**Purpose:** Fast lookups for common decisions.
 
-Structure: Numbered or bulleted list
+**Include:**
 
-**Rules:**
-- 5-10 essential practices
-- Action-oriented (verbs)
-- Order of operations (if sequential)
-- Things easily forgotten
+- Technology choices (framework, library)
+- File organization patterns
+- Naming conventions
+- Tool configuration
 
-**Template:**
+**Limit to 8-12 rows.** More indicates template is trying to cover too much.
+
+**Example:**
+
+```markdown
+| Aspect | Standard |
+|--------|----------|
+| Package manager | Poetry for dependency management |
+| Code formatting | black + isort + ruff |
+| Type checking | mypy in strict mode |
+| Testing | pytest with coverage >80% |
+| Async I/O | asyncio + aiohttp for concurrent requests |
+| Configuration | Pydantic Settings with .env |
+| Secrets | Environment variables, never in code |
+| Error handling | Raise at source, catch at boundaries |
+```
+
+### 5. When Working Checklist
+
+**Format: Numbered list, 5-10 items**
 
 ```markdown
 ## When Working on [TYPE] Projects
 
-1. [First essential step]
-2. [Second essential step]
-3. [Key practice to remember]
-4. [Common thing to check]
-5. [Final validation step]
-```
-
-## Phase 5: Validate
-
-Test your template before considering it complete.
-
-### Self-Validation Checklist
-
-Run through this list:
-
-**Structure validation:**
-- [ ] File named `AGENTS_[TYPE].md`
-- [ ] Has "Instructions for AI models working on..." intro
-- [ ] Includes Project Structure section
-- [ ] Has Anti-Patterns table
-- [ ] Has Quick Reference table
-- [ ] Has "When Working on..." checklist
-- [ ] Length is 200-350 lines
-
-**Content validation:**
-- [ ] At least 5 code examples
-- [ ] All code examples are syntactically correct
-- [ ] Every major guideline has an example
-- [ ] No vague terms ("good", "clean", "proper") without definition
-- [ ] Tables used for all comparisons
-- [ ] No em dashes (—)
-- [ ] No corporate language or fluff
-
-**Usefulness validation:**
-- [ ] Someone could build a project from scratch using only this
-- [ ] Guidelines are specific enough to be unambiguous
-- [ ] Covers 90% of common cases
-- [ ] Doesn't conflict with existing templates
-- [ ] Anti-patterns address real common mistakes
-- [ ] Quick Reference captures key decisions
-
-**Example validation:**
-- [ ] Each example solves a real problem
-- [ ] Examples show both good and bad approaches
-- [ ] Code is copy-paste ready
-- [ ] Examples use realistic variable names
-- [ ] Imports are included where needed
-
-### Cross-Reference Check
-
-Compare against existing templates:
-
-1. **Check for overlaps:**
-   - Read AGENTS_README.md, AGENTS_PYTHON.md, AGENTS_CLI.md, AGENTS_WEBAPP.md
-   - If 50%+ overlap, consider extending existing template
-   - If related but distinct, reference the other template
-
-2. **Check for conflicts:**
-   - Same concept, different advice? Resolve it.
-   - Example: If AGENTS_PYTHON.md says "use pytest" and you say "use unittest", pick one or explain when to use each
-
-3. **Add cross-references:**
-   ```markdown
-   For Python CLI tools, also see AGENTS_PYTHON.md and AGENTS_CLI.md
-   ```
-
-### Test with Hypothetical Task
-
-Write a hypothetical task and check if template covers it:
-
-```
-"Create a [TYPE] project that [does X, Y, Z]"
-
-Can your template guide AI to:
-- ✓ Create correct project structure
-- ✓ Choose appropriate tools
-- ✓ Follow naming conventions
-- ✓ Implement patterns correctly
-- ✓ Avoid common mistakes
-
-If any ✗, template is incomplete.
-```
-
-## Common Problems and Solutions
-
-Issues I've encountered creating templates:
-
-### Problem: Too Vague
-
-**Symptoms:**
-- Uses terms like "appropriate", "good", "clean"
-- No examples for complex concepts
-- Guidelines that could mean multiple things
-
-**Solution:**
-- Replace adjectives with specific criteria
-- Add code example for every guideline
-- Test by asking "could this mean 2 different things?"
-
-**Example fix:**
-
-```markdown
-# Vague
-Use appropriate error handling
-
-# Specific
-Catch specific exceptions with recovery logic:
-
-```python
-try:
-    data = fetch_data()
-except requests.Timeout:
-    return cached_data()
-except requests.HTTPError as e:
-    if e.response.status_code == 404:
-        return None
-    raise
-```
-```
-
-### Problem: Too Prescriptive
-
-**Symptoms:**
-- Says "always" or "never" without escape hatches
-- Mandates specific tools without alternatives
-- Doesn't acknowledge exceptions
-
-**Solution:**
-- Use "Use X (or Y for Z cases)"
-- Give default, note alternatives exist
-- Cover 90%, acknowledge 10%
-
-**Example fix:**
-
-```markdown
-# Too prescriptive
-Always use Redux for state management. Never use Context API.
-
-# Better
-Use React Context for simple shared state (theme, auth).
-For complex state with many updates, use Zustand or Redux Toolkit.
-```
-
-### Problem: Not Actionable
-
-**Symptoms:**
-- Describes what to do, not how
-- Philosophical rather than practical
-- No examples of application
-
-**Solution:**
-- Show code, not concepts
-- Use commands, not descriptions
-- Demonstrate with realistic examples
-
-**Example fix:**
-
-```markdown
-# Not actionable
-Follow SOLID principles in your code design.
-
-# Actionable
-Single Responsibility: Each function does one thing:
-
-```python
-# Bad - multiple responsibilities
-def process_user(user_data):
-    validate(user_data)
-    save_to_db(user_data)
-    send_email(user_data)
-    log_activity(user_data)
-
-# Good - single responsibility
-def process_user(user_data):
-    if not is_valid(user_data):
-        return False
-    user = create_user(user_data)
-    notify_user(user)
-    return True
-```
-```
-
-### Problem: Missing Context
-
-**Symptoms:**
-- Assumes knowledge of tools/patterns
-- No explanation of when to use something
-- Examples without imports or setup
-
-**Solution:**
-- Brief one-line context before guidelines
-- Show when/why for non-obvious patterns
-- Complete examples with necessary imports
-
-**Example fix:**
-
-```markdown
-# Missing context
-Use dependency injection:
-
-```python
-class UserService:
-    def __init__(self, db):
-        self.db = db
-```
-
-# With context
-Use dependency injection for testability:
-
-```python
-# Services receive dependencies as parameters
-class UserService:
-    def __init__(self, db: Database):
-        self.db = db
-    
-    def get_user(self, id: int) -> User:
-        return self.db.query(User).get(id)
-
-# Easy to test with mock database
-def test_get_user():
-    mock_db = MockDatabase()
-    service = UserService(mock_db)
-    assert service.get_user(1) is not None
-```
-```
-
-### Problem: Too Long
-
-**Symptoms:**
-- Over 400 lines
-- Covers edge cases extensively
-- Repetitive examples
-
-**Solution:**
-- Cover 90% of cases, link to docs for edge cases
-- One example per concept
-- Combine related sections
-- Remove redundancy
-
-**Example fix:**
-
-```markdown
-# Too detailed (showing 5 variations)
-# Basic import
-import { User } from './types';
-
-# Import with type
-import type { User } from './types';
-
-# Import multiple
-import { User, Post, Comment } from './types';
-
-# Import with rename
-import { User as UserType } from './types';
-
-# Import default and named
-import React, { useState } from 'react';
-
-# Concise (one example)
-Import types separately from values:
-
-```typescript
-import type { User } from './types';
-import { getUser } from './api';
-```
-```
-
-### Problem: Conflicts with Existing Templates
-
-**Symptoms:**
-- Different advice for same situation
-- Tool choice differs from another template
-- Pattern conflicts with established guideline
-
-**Solution:**
-- Check all existing templates first
-- If conflict is unavoidable, explain context
-- Add cross-reference to related template
-- Consider merging if too much overlap
-
-**Example resolution:**
-
-```markdown
-## Package Management
-
-Use npm as default package manager (consistent with AGENTS_WEBAPP.md).
-
-For monorepos or projects with strict lockfiles, use pnpm.
-
-See AGENTS_WEBAPP.md for frontend-specific package guidelines.
-```
-
-## Example Creation Flow
-
-Here's a full example of creating AGENTS_API.md:
-
-### Phase 1: Research
-
-```
-[Web search] "REST API best practices 2024"
-[Web search] "REST API project structure"
-[Web search] "OpenAPI common mistakes"
-
-Found:
-- Standard structure: routes/, controllers/, middleware/
-- Common tools: Express, FastAPI, Go fiber
-- Anti-patterns: Nested routes >3 levels, no versioning, exposing errors
-```
-
-### Phase 2: Question
-
-```
-> I'm creating AGENTS_API.md for REST API development.
-> Before I start:
->
-> **Scope:**
-> - Should this cover both REST and GraphQL, or REST only?
-> - Include authentication patterns or just structure?
->
-> **Tools:**
-> - Language-agnostic or specific to Node.js/Python/Go?
->
-> **Integration:**
-> - Should this reference AGENTS_PYTHON.md for Python APIs?
-```
-
-### Phase 3: Structure
-
-```
-TEMPLATE: AGENTS_API.md
-
-CORE SECTIONS:
-1. Project Structure - API directory layout
-2. Route Organization - URL patterns, versioning
-3. Request/Response Handling - Bodies, status codes
-4. Error Handling - Consistent error responses
-5. Documentation - OpenAPI/Swagger
-
-ANTI-PATTERNS:
-- No API versioning
-- Exposing internal errors to clients
-- Inconsistent response formats
-- Missing rate limiting
+1. [Most critical practice]
+2. [Second most critical practice]
 ...
-
-KEY DECISIONS:
-- Versioning: URL path versioning (/v1/)
-- Format: JSON with consistent structure
-- Status codes: RESTful standards
-...
+10. [Tenth most critical practice]
 ```
 
-### Phase 4: Write
+**Guidelines:**
+
+- **Prioritize** (most important first)
+- **Be specific** ("Run black before committing" not "format code")
+- **Actionable** (can be checked off)
+- **Avoid obvious** ("Write tests" is too generic)
+
+**Good example:**
 
 ```markdown
-# AGENTS_API.md
+## When Working on Python Projects
 
-Instructions for AI models building REST APIs.
-
-## Project Structure
-
-Standard API layout:
-
-```
-api/
-├── routes/          # URL route definitions
-│   ├── v1/
-│   │   ├── users.py
-│   │   └── posts.py
-│   └── v2/
-├── controllers/     # Request handlers
-├── middleware/      # Auth, logging, validation
-├── models/          # Data models
-└── tests/
+1. Create virtual environment with `python -m venv .venv` before installing
+2. Use Pydantic `BaseSettings` for configuration with `.env` file
+3. Type hint all function signatures and enable mypy strict mode
+4. Separate business logic (core/) from infrastructure (api/, db/)
+5. Use `logging` module (not print) with structured logs
+6. Handle errors at boundaries: services raise, APIs catch
+7. Run `black . && isort . && ruff check` before committing
+8. Keep functions under 20 lines; extract helpers if longer
+9. Use async/await for I/O-bound operations (API calls, file reads)
+10. Reference AGENTS_COMMON.md for error handling and security patterns
 ```
 
-## Route Organization
+### 6. See Also Section
 
-Use URL path versioning:
+**Format: Bullet list with brief context**
+
+```markdown
+## See Also
+
+- AGENTS_[RELATED].md for [what aspect]
+- AGENTS_COMMON.md for [which shared patterns]
+```
+
+**Rules:**
+
+- **Link 2-4 related templates** (not 6+)
+- **Explain the connection** ("for API patterns" not just link)
+- **Always reference AGENTS_COMMON.md** if using shared patterns
+
+## Template Creation Process
+
+### Phase 1: Scope (5 minutes)
+
+**Answer these questions:**
+
+| Question | Purpose |
+|----------|---------|
+| What domain? | Defines template boundaries |
+| What problems does it solve? | Ensures usefulness |
+| Which templates overlap? | Prevents duplication |
+| Target length? | 250-350 lines (max 400) |
+
+**Ask the user when the answer changes the template:**
+
+- Is this for a specific framework or the whole domain?
+- Does it cover deployment, or only development?
+- Which tools and language versions?
+- Any patterns to require or to forbid?
+
+**If the user does not answer:** use the most common tools, write for intermediate developers, cover development only, and extend an existing template if more than half would overlap.
+
+**Output:** 1-paragraph scope definition
+
+### Phase 2: Research (20 minutes)
+
+**Research checklist:**
+
+- [ ] Official documentation for primary tool/framework
+- [ ] 3-5 production examples (GitHub, blog posts)
+- [ ] 2-3 "lessons learned" articles or postmortems
+- [ ] Common mistakes (Stack Overflow, Reddit)
+- [ ] Related template patterns (read 2-3 AGENTS_*.md files)
+
+**Stop researching after 20 minutes.** More research = diminishing returns.
+
+### Phase 3: Structure (5 minutes)
+
+**Create outline before writing:**
+
+```markdown
+# AGENTS_[TYPE].md
+
+## [Type] Project Structure
+- [List 2-3 subsections needed]
+
+## Core [Type] Patterns
+### [Pattern 1 name]
+### [Pattern 2 name]
+### [Pattern 3 name]
+
+## Anti-Patterns
+- [List 6-10 Don't/Do pairs]
+
+## Quick Reference
+- [List 8-12 Aspect/Standard pairs]
+
+## When Working on [Type] Projects
+- [List 5-10 checklist items]
+
+## See Also
+- [List 2-4 related templates]
+```
+
+**Validate outline:**
+
+- [ ] 6 required sections present
+- [ ] 2-4 core pattern subsections planned
+- [ ] Anti-patterns are domain-specific (not generic)
+- [ ] Estimated length: 250-350 lines
+
+### Phase 4: Write (30 minutes)
+
+**Write sections in order:**
+
+1. Project Structure (10 lines)
+2. Core Patterns (80-150 lines total)
+3. Anti-Patterns (40-60 lines)
+4. Quick Reference (20-30 lines)
+5. Checklist (15-25 lines)
+6. See Also (10 lines)
+
+**Writing rules:**
+
+| Rule | Rationale |
+|------|-----------|
+| One example per concept | Reduces bloat |
+| 5-15 lines of code max | Keeps examples scannable |
+| Tables for comparisons | Faster for AI to parse |
+| Imperative voice | "Use X" not "You should use X" |
+| Reference shared patterns | Link to AGENTS_COMMON.md instead of duplicating |
+
+**Time box:** If section takes >10 minutes, it's too detailed. Simplify.
+
+### Phase 5: Validate (5 minutes)
+
+**Validation checklist:**
+
+- [ ] All 6 required sections present
+- [ ] Total length: 250-350 lines (max 400)
+- [ ] Examples are 5-15 lines each
+- [ ] Anti-patterns are specific, not generic
+- [ ] Quick Reference has 8-12 items
+- [ ] Checklist has 5-10 items
+- [ ] Cross-references 2-4 related templates
+- [ ] No duplication of AGENTS_COMMON.md content
+- [ ] Code examples have 1-line description comments
+- [ ] Read time: <10 minutes
+- [ ] No vague terms ("good", "clean", "proper") without a definition
+- [ ] No conflicts with existing templates (or the difference is explained)
+
+**Test it with a task:** write "Create a [TYPE] project that does X, Y and Z". The template must be enough to choose the structure, tools, names and patterns.
+
+**If validation fails:** Revise before finalizing.
+
+### Common Problems
+
+| Problem | Sign | Fix |
+|---------|------|-----|
+| Too vague | "appropriate", "good", no examples | Name the tool, the format or the limit |
+| Too prescriptive | "always" or "never" with no exception | Give a default: "Use X (or Y for Z)" |
+| Not actionable | Describes a principle only | Show the code that follows it |
+| Missing context | Example without imports or a reason | Add one line on when and why |
+| Too long | Over 400 lines, repeated examples | One example per concept, link the rest |
+| Conflicts | Different advice in another template | Pick one, or say when each applies |
+
+## Efficiency Metrics
+
+Track these metrics to ensure template effectiveness:
+
+| Metric | Target | Red Flag |
+|--------|--------|----------|
+| Total lines | 250-350 | >400 lines |
+| Lines per example | 5-15 | >20 lines |
+| Examples per concept | 1-2 | 3+ examples |
+| Core pattern subsections | 2-4 | >5 subsections |
+| Anti-pattern items | 6-10 | >12 items |
+| Quick Reference items | 8-12 | >15 items |
+| Checklist items | 5-10 | >12 items |
+| Cross-references | 2-4 | >5 references |
+| Read time | <10 min | >15 minutes |
+
+**If any metric is in "Red Flag" range:** Refactor for conciseness.
+
+## Cross-Reference Strategy
+
+**When to reference AGENTS_COMMON.md:**
+
+- Error handling patterns
+- Security best practices (input validation, secrets)
+- Performance optimization (caching, profiling)
+- Testing patterns (unit/integration/E2E)
+- Observability (logging, metrics, health checks)
+
+**When to reference domain templates:**
+
+- AGENTS_PYTHON.md for Python-specific code
+- AGENTS_CLI.md for CLI tool patterns
+- AGENTS_WEBAPP.md for web application patterns
+- AGENTS_ADR.md for architectural decisions
+
+**How to reference:**
+
+```markdown
+## Error Handling
+
+For general error handling patterns, see AGENTS_COMMON.md lines 8-89.
+
+[Domain]-specific error handling:
+
+```[language]
+# [Specific example for this domain]
+```
+```
+
+## Decision Tables Over Prose
+
+**Use tables for:**
+
+- Comparisons ("When to use X vs Y")
+- Decision points ("If condition A, use B")
+- Tool selection ("Choose X if...")
+- Anti-patterns (Don't | Do)
+- Quick references (Aspect | Standard)
+
+**Good - decision table:**
+
+```markdown
+| Use | When | Why |
+|-----|------|-----|
+| SQLite | <100K records, single user | Embedded, zero config |
+| PostgreSQL | Multi-user, >100K records | Robust, concurrent |
+| DynamoDB | Serverless, <10ms latency | Managed, scales automatically |
+```
+
+**Bad - prose explanation:**
+
+```
+You should consider SQLite for smaller applications with fewer than 100K records, especially if you only have a single user. SQLite is embedded and requires zero configuration, making it ideal for simple use cases.
+
+For multi-user applications with more than 100K records, PostgreSQL is recommended because it handles concurrency well and is very robust.
+
+If you're building a serverless application and need sub-10ms latency, DynamoDB is a good choice since it's fully managed and scales automatically.
+```
+
+**Result:** Table is 5 lines vs 6 lines of prose, but table is scannable in 2 seconds vs 30 seconds for prose.
+
+## Template-Specific Optimizations
+
+### For Code-Heavy Domains (Python, CLI, WebApp)
+
+**Optimize by:**
+
+- Show 1 complete example, pseudocode for variants
+- Link to external docs for edge cases
+- Use inline comments instead of separate explanations
+
+**Before (verbose):**
+
+```markdown
+### Async Patterns
+
+When working with async code, you can use several patterns:
+
+**Pattern 1: Single async call**
 
 ```python
-# Good
-@app.route('/api/v1/users')
-@app.route('/api/v1/users/<id>')
-
-# Bad - no versioning
-@app.route('/api/users')
-```
-...
-
-[Continue with all sections]
+async def fetch_data():
+    async with aiohttp.ClientSession() as session:
+        async with session.get(url) as response:
+            return await response.json()
 ```
 
-### Phase 5: Validate
+**Pattern 2: Multiple concurrent calls**
 
+```python
+async def fetch_all(urls):
+    async with aiohttp.ClientSession() as session:
+        tasks = [fetch_one(session, url) for url in urls]
+        return await asyncio.gather(*tasks)
+
+async def fetch_one(session, url):
+    async with session.get(url) as response:
+        return await response.json()
 ```
-✓ Has Project Structure
-✓ 6 code examples
-✓ Anti-Patterns table with 10 items
-✓ Quick Reference table
-✓ 285 lines
-✓ No conflicts with existing templates
-✓ Cross-referenced AGENTS_PYTHON.md
-✓ All examples tested
+
+**Pattern 3: With error handling**
+
+[... another 15 lines]
 ```
 
-## Meta-Guidelines
+**After (optimized):**
 
-Guidelines for using this template file:
+```markdown
+### Async Patterns
 
-1. **Don't skip research** - Templates without research lack specificity
-2. **Ask questions early** - Better to clarify than assume
-3. **Validate thoroughly** - Poor template causes problems for months
-4. **Test with real task** - "Build X" should be fully coverable
-5. **Update existing over creating new** - Check overlaps first
+```python
+# Concurrent requests with asyncio
+async def fetch_all(urls: list[str]) -> list[dict]:
+    async with aiohttp.ClientSession() as session:
+        tasks = [session.get(url) for url in urls]
+        responses = await asyncio.gather(*tasks, return_exceptions=True)
+        return [await r.json() for r in responses if not isinstance(r, Exception)]
+
+# For single requests, remove gather and use session.get(url) directly
+```
+
+For error handling patterns, see AGENTS_COMMON.md lines 45-89.
+```
+
+**Savings:** 35+ lines → 12 lines
+
+### For Configuration-Heavy Domains (macOS, Airtable, Infrastructure)
+
+**Optimize by:**
+
+- Show 1-2 examples, reference full config externally
+- Use tables for option lists instead of showing every option
+- Link to vendor documentation for comprehensive settings
+
+**Before (verbose):**
+
+```markdown
+### Spotlight Configuration
+
+You can configure Spotlight categories:
+
+```python
+SPOTLIGHT_CATEGORIES = {
+    "APPLICATIONS": {"enabled": True, "name": "Applications"},
+    "SYSTEM_PREFERENCES": {"enabled": True, "name": "System Preferences"},
+    "DIRECTORIES": {"enabled": True, "name": "Folders"},
+    "PDF": {"enabled": True, "name": "PDF Documents"},
+    "FONTS": {"enabled": False, "name": "Fonts"},
+    "MUSIC": {"enabled": True, "name": "Music"},
+    "MOVIES": {"enabled": True, "name": "Movies"},
+    # ... 12 more categories
+}
+```
+```
+
+**After (optimized):**
+
+```markdown
+### Spotlight Configuration
+
+```python
+# Configure Spotlight categories (example shows 3, see full list in reference)
+SPOTLIGHT_CATEGORIES = {
+    "APPLICATIONS": True,
+    "PDF": True,
+    "FONTS": False,  # Disable to reduce indexing load
+    # Full category list: https://developer.apple.com/library/spotlight/
+}
+```
+```
+
+**Savings:** 25+ lines → 8 lines
+
+## Anti-Patterns in Template Creation
+
+| Don't | Do |
+|-------|-----|
+| Show 4-6 examples per concept | Show 1-2 examples, link for more |
+| Duplicate AGENTS_COMMON.md content | Reference common patterns with line numbers |
+| Write prose explanations | Use tables and code comments |
+| Include optional edge cases | Note edge cases exist, link to docs |
+| Explain every code line | Use inline comments for non-obvious parts |
+| List every possible tool/option | Show standard choice, note alternatives exist |
+| Create templates >400 lines | Target 250-350, max 400 |
+| Write before structuring | Create outline first (Phase 3) |
+| Skip validation checklist | Check every validation item |
+| Research for hours | Time-box research to 20 minutes |
 
 ## Quick Reference
 
-| Phase | Key Activity | Output |
-|-------|--------------|---------|
-| Research | Web search + examples | List of patterns, tools, anti-patterns |
-| Question | Clarify scope & tools | Clear requirements |
-| Structure | Define sections | Section outline with topics |
-| Write | Create content | Complete template file |
-| Validate | Check completeness | Verified, tested template |
+| Aspect | Standard |
+|--------|----------|
+| Target length | 250-350 lines (max 400) |
+| Required sections | 6 (Structure, Patterns, Anti-Patterns, Reference, Checklist, See Also) |
+| Examples per concept | 1-2 (not 4-6) |
+| Example code length | 5-15 lines |
+| Anti-pattern items | 6-10 |
+| Quick Reference items | 8-12 |
+| Checklist items | 5-10 |
+| Cross-references | 2-4 related templates |
+| Creation time | ~65 minutes (5+20+5+30+5) |
+| Read time target | <10 minutes |
 
-## When Creating New Templates
+## When Creating Templates
 
-1. Research domain thoroughly (web search + examples)
-2. Ask clarifying questions about scope
-3. Check existing templates for overlaps
-4. Create section outline before writing
-5. Write with specific examples, not vague rules
-6. Include 8-12 anti-patterns
-7. Add Quick Reference and checklist
-8. Validate against checklist
-9. Test with hypothetical task
-10. Create example implementation in `examples/`
+1. Define scope in 1 paragraph (5 min)
+2. Research for 20 minutes maximum (time-boxed)
+3. Create outline with all 6 required sections (5 min)
+4. Write sections in order with 1 example per concept (30 min)
+5. Use tables for all comparisons and decisions
+6. Reference AGENTS_COMMON.md instead of duplicating
+7. Keep examples to 5-15 lines of code
+8. Validate against validation checklist (5 min)
+9. Check efficiency metrics (all targets met?)
+10. If >400 lines or >15 min read time: simplify before finalizing
 
----
+## See Also
 
-See `CONTRIBUTING.md` for adding the finished template to the repository.
-
+- AGENTS_COMMON.md for shared patterns (error handling, security, performance, testing)
+- AGENTS_CLAUDE_MD.md for creating repository-specific guidance
+- CONTRIBUTING.md for repository-wide contribution guidelines

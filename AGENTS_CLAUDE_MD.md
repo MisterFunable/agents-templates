@@ -1,384 +1,307 @@
 # AGENTS_CLAUDE_MD.md
 
-Instructions for AI models creating CLAUDE.md files for code repositories.
+**Instructions for creating CLAUDE.md files that maximize AI performance.**
 
-CLAUDE.md files provide context to Claude Code (claude.ai/code) when working in a repository. Think of them as project onboarding documents that explain architecture, conventions, and common tasks.
+CLAUDE.md provides project context to Claude Code. It encodes architecture, conventions, and workflows to eliminate repetitive explanations.
 
-## Purpose of CLAUDE.md
-
-CLAUDE.md files serve three functions:
-
-1. **Orientation**: Help Claude understand the codebase structure and purpose
-2. **Conventions**: Document patterns, standards, and decisions specific to this project
-3. **Efficiency**: Reduce repetitive explanations by encoding common workflows
-
-**Target length**: 150-300 lines (max 400)
-
-**Update frequency**: After significant architectural changes or when team patterns evolve
+**Target: 150-250 lines** (max 300)
 
 ## CLAUDE.md Structure
 
-Every CLAUDE.md follows this structure:
+Required 8 sections (in order):
 
 ```markdown
 # CLAUDE.md
 
 ## Repository Overview
-[1-3 sentences: what this project does]
+[2-3 sentences: type, purpose, key tech]
 
 ## Repository Structure
-[Directory tree with annotations]
+[Tree with 2-level depth, 3-5 key directories annotated]
 
 ## Core Architecture
-[Key architectural patterns, 3-5 subsections]
+[2-3 patterns with 5-10 line examples]
 
 ## Common Development Tasks
-[4-8 frequent workflows with steps]
+[3-5 tasks: multi-step only, skip single commands]
 
 ## Key Files to Understand
-[Table of critical files with purpose and when to reference]
+[Table: 5-8 critical files]
 
 ## Anti-Patterns
-[Don't | Do table with 5-8 project-specific mistakes]
+[Don't | Do table: 6-8 project-specific items]
 
 ## Quick Reference
-[Table of common commands, patterns, or decisions]
+[Decisions table: 8-10 items]
 
 ## When Working in This Repository
-[Checklist of 5-10 essential practices]
+[Checklist: 6-8 essential practices]
 ```
 
-## Repository Overview Section
+## Section Guidelines
 
-**Template:**
+### 1. Repository Overview (3-5 lines)
+
+**Format:**
 
 ```markdown
-## Repository Overview
-
-[Project name] is a [type: web app, CLI tool, library, service] that [primary purpose].
-
-[1-2 sentences about key technologies or architecture approach]
-
-[Optional: Link to main documentation if extensive]
+[Project] is a [type] that [purpose]. Built with [key tech]. [Architecture approach].
 ```
 
-**Good example:**
+**Example:**
 
 ```markdown
-## Repository Overview
-
-TaskFlow is a Python CLI tool that syncs Jira tickets to Airtable for reporting.
-
-Built with Click for CLI, pyairtable for Airtable API, and jira-python for Jira integration.
-Uses OAuth 2.0 for authentication with token refresh handling.
+TaskSync is a Python CLI that syncs Jira to Airtable for reporting. Built with Click, pyairtable, and jira-python. Uses OAuth 2.0 with token refresh.
 ```
 
-**Bad example:**
+**Include:** Type, purpose, 2-3 key technologies, architecture approach (if notable).
 
-```markdown
-## Repository Overview
+**Exclude:** History, team size, vague descriptions ("many features"). For example, not "a project we built to solve problems in our workflow".
 
-This is a project we built to solve problems in our workflow. It has many features
-and uses various technologies. We've been working on it for 6 months and it's still
-evolving. See the README for more details.
-```
+---
 
-## Repository Structure Section
+### 2. Repository Structure (10-15 lines)
 
-**Format: Tree + annotations**
+**Format: 2-level tree + critical files**
 
 ```markdown
 ## Repository Structure
 
 ```
-project-name/
+app/
 ├── src/
-│   ├── core/           # Business logic (no I/O)
-│   ├── api/            # HTTP endpoints
-│   ├── db/             # Database models and queries
-│   └── utils/          # Shared helpers
+│   ├── core/       # Business logic
+│   ├── api/        # HTTP endpoints
+│   └── db/         # Database layer
 ├── tests/
-│   ├── unit/           # Fast, isolated tests
-│   └── integration/    # Tests with real dependencies
-├── config/             # Environment-specific settings
-└── docs/               # Architecture docs
+└── k8s/            # Kubernetes manifests
 ```
 
-**Key files:**
-- `src/core/processor.py`: Main workflow orchestration
-- `src/db/schema.sql`: Database schema (authoritative)
+**Critical files:**
+- `src/core/processor.py`: Main orchestration (line 45-120)
+- `src/db/schema.sql`: Authoritative schema
 ```
 
-**Guidelines:**
+**Decision guide:**
 
-| Do | Don't |
-|----|-------|
-| Annotate non-obvious directories | Explain standard directories (tests/, docs/) |
-| Highlight entry points | List every file |
-| Note authoritative sources | Include generated files |
-| Keep tree to 2-3 levels deep | Show full directory tree |
+| Show | Skip |
+|------|------|
+| Non-obvious directories | Standard dirs (tests/, docs/) |
+| Entry points | Generated files |
+| 5-8 directories max | Full tree |
 
-## Core Architecture Section
+---
 
-**Structure: 3-5 key concepts with brief explanation + example**
+### 3. Core Architecture (20-30 lines)
+
+**Format: 2-3 patterns, 5-10 line examples**
 
 ```markdown
 ## Core Architecture
 
 ### Domain Model
 
-All business entities inherit from `BaseModel`:
-
 ```python
 class Task(BaseModel):
     id: str
-    title: str
     status: TaskStatus  # Enum: PENDING, IN_PROGRESS, DONE
+
+    def update(self, **kwargs) -> "Task":
+        # Immutable pattern
 ```
 
-Models are immutable after creation. Use `Task.update(status=...)` for changes.
+Immutable models. Use `.update()` for changes.
 
 ### Service Layer
 
-Services handle business logic and external calls:
-
 ```python
 class TaskService:
-    def __init__(self, db: Database, jira: JiraClient):
+    def __init__(self, db: Database):  # DI via constructor
         self.db = db
-        self.jira = jira
-
-    def sync_task(self, task_id: str) -> Task:
-        # Fetch from Jira, update local DB, return Task
 ```
 
-Pattern: Dependency injection via constructor, no global state.
-
-### Error Handling
-
-All errors inherit from `AppError` with error codes:
-
-```python
-class TaskNotFoundError(AppError):
-    code = "TASK_NOT_FOUND"
-    status = 404
+Pattern: Dependency injection, no global state.
 ```
 
-Services raise errors, API layer catches and formats responses.
-```
+Say why a pattern exists, not only what it is.
 
-**Principles:**
+**Decision guide:**
 
-- Each subsection: 1 concept + 1 code example
-- Code examples: 5-10 lines maximum
-- Explain **why** the pattern exists, not just **what** it is
-- Link to fuller documentation if >10 lines needed
+| Use | When |
+|-----|------|
+| 1 example | Concept is clear |
+| 2 examples | Need contrast (before/after) |
+| Link to file | Example >10 lines |
 
-## Common Development Tasks Section
+---
 
-**Format: Task → Steps**
+### 4. Common Development Tasks (15-25 lines)
+
+**Format: Task → Steps (3-5 tasks)**
 
 ```markdown
 ## Common Development Tasks
 
-### Adding a New API Endpoint
+### Add API Endpoint
 
-1. Define route in `src/api/routes.py`:
-   ```python
-   @app.post("/tasks")
-   async def create_task(task: TaskCreate) -> TaskResponse:
-   ```
-2. Implement handler in `src/api/handlers.py`
-3. Add Pydantic models to `src/api/schemas.py`
-4. Write integration test in `tests/integration/test_api.py`
-5. Update OpenAPI docs: `make generate-openapi`
+1. Route: `src/api/routes.py` → `@app.post("/tasks")`
+2. Handler: `src/api/handlers.py` → implement logic
+3. Schema: `src/api/schemas.py` → Pydantic models
+4. Test: `tests/integration/test_api.py`
 
-### Running Database Migrations
+### Run Database Migration
 
 ```bash
-# Create migration
-alembic revision -m "add_user_table"
-
-# Edit migration in migrations/versions/[hash].py
-# Run migration
-alembic upgrade head
+alembic revision -m "add_users"  # Create
+alembic upgrade head              # Apply
+```
 ```
 
-### Debugging Authentication Issues
-
-1. Check token validity: `python -m src.utils.verify_token <token>`
-2. Inspect OAuth flow logs: `tail -f logs/oauth.log`
-3. Verify credentials in `.env` match OAuth app settings
-4. Test with curl: `curl -H "Authorization: Bearer <token>" http://localhost:8000/health`
-```
-
-**Guidelines:**
+**Decision guide:**
 
 | Include | Exclude |
 |---------|---------|
-| Tasks done weekly or more | One-time setup tasks |
-| Multi-step workflows | Single command tasks (use Quick Reference) |
-| Non-obvious sequences | Standard development (git commit, run tests) |
-| Debugging workflows | General programming knowledge |
+| Multi-step workflows | Single commands (put in Quick Reference) |
+| Done weekly+ | One-time setup |
+| Non-obvious | Standard dev (git commit, pytest) |
 
-## Key Files to Understand Section
+---
 
-**Format: Table**
+### 5. Key Files (8-12 lines)
+
+**Format: Table with 5-8 files**
 
 ```markdown
 ## Key Files to Understand
 
 | File | Purpose | When to Reference |
 |------|---------|-------------------|
-| src/core/processor.py | Main sync orchestration | Adding new sync sources |
-| src/db/schema.sql | Database schema (authoritative) | Modifying data models |
-| config/settings.py | Configuration with validation | Adding new environment variables |
-| src/api/middleware.py | Auth, logging, error handling | Debugging request issues |
-| tests/conftest.py | Shared test fixtures | Writing new tests |
+| src/core/processor.py | Main orchestration | Adding features |
+| src/db/schema.sql | Authoritative schema | Data model changes |
+| config/settings.py | Validated config | Environment variables |
+| tests/conftest.py | Test fixtures | Writing tests |
 ```
 
-**Criteria for inclusion:**
+**Selection criteria:**
 
-- Files touched in >50% of changes
-- Files that aren't obvious from name
-- Files that define critical patterns
-- Files that are authoritative (schema.sql not ORM models)
+| Include | Reasoning |
+|---------|-----------|
+| Changed in >50% of PRs | High-touch files |
+| Not obvious from name | `processor.py` not `main.py` |
+| Defines patterns | Architecture files |
+| Authoritative source | `schema.sql` not ORM models |
 
-**Limit to 5-10 files.** More than 10 indicates unclear architecture.
+**Limit: 5-8 files.** More = unclear architecture.
 
-## Anti-Patterns Section
+---
 
-**Format: Don't | Do table with project-specific mistakes**
+### 6. Anti-Patterns (10-15 lines)
+
+**Format: Don't | Do table (6-8 items)**
 
 ```markdown
 ## Anti-Patterns
 
 | Don't | Do |
 |-------|-----|
-| Modify Task objects directly | Use `Task.update()` method |
-| Import from `src.db` in templates | Use view models from `src.api.schemas` |
-| Catch all exceptions in services | Raise `AppError` subclasses, catch in API layer |
-| Store secrets in code or git | Use environment variables in `.env` (gitignored) |
-| Make database calls from templates | Pass data via context, query in view |
-| Skip transaction for multi-step DB ops | Use `with db.transaction():` context manager |
-| Use print() for debugging | Use `logger.debug()` from `src.utils.logger` |
+| Modify `Task` directly | Use `Task.update()` |
+| Import `src.db` in templates | Use `src.api.schemas` |
+| Catch all exceptions | Raise `AppError`, catch at boundary |
+| Store secrets in code | Use `.env` (gitignored) |
+| Print for debugging | Use `logger.debug()` |
 ```
 
-**Focus on:**
+**Decision guide:**
 
-- Project-specific patterns (not general programming advice)
-- Mistakes made by new contributors
-- Things that bypass architecture
-- Security issues specific to this codebase
+| Include | Exclude |
+|---------|---------|
+| Project-specific | Generic advice ("write tests") |
+| Bypasses architecture | Language basics ("use types") |
+| New contributor mistakes | Covered in AGENTS templates |
 
-**Avoid:**
+---
 
-- Generic advice ("write tests", "use good names")
-- Language basics ("don't use global variables")
-- Anything covered in AGENTS_COMMON.md
+### 7. Quick Reference (10-15 lines)
 
-## Quick Reference Section
-
-**Format: Table of commands, patterns, or decisions**
+**Format: Decisions table (8-10 items)**
 
 ```markdown
 ## Quick Reference
 
 | Aspect | Standard |
 |--------|----------|
-| Python version | 3.11+ (type hints required) |
-| Test runner | pytest with coverage |
-| Database | PostgreSQL 15 with SQLAlchemy 2.0 |
-| API framework | FastAPI with Pydantic v2 |
-| Auth method | OAuth 2.0 with JWT (jose library) |
-| Environment variables | Loaded from `.env` via python-dotenv |
-| Code formatting | black + isort + ruff |
-| Secrets | 1Password CLI (`op` command) |
+| Python version | 3.11+ |
+| Test runner | pytest |
+| Database | PostgreSQL 15 + SQLAlchemy 2.0 |
+| API framework | FastAPI + Pydantic v2 |
+| Auth | OAuth 2.0 + JWT (jose) |
+| Config | .env → python-dotenv |
+| Formatting | black + isort + ruff |
 ```
 
-**Common patterns:**
+**Categories:**
 
-- Technology versions (when specific version matters)
-- Tools and their purposes
-- Architectural decisions (sync vs async, REST vs GraphQL)
-- External services and auth methods
-- Development tools (linters, formatters)
+- Versions (when specific version matters)
+- Tools (test runner, formatter)
+- Architectural decisions (REST vs GraphQL)
+- External services (auth provider)
 
-## When Working in This Repository Checklist
+---
 
-**Format: 5-10 essential practices**
+### 8. Checklist (8-12 lines)
+
+**Format: 6-8 essential practices**
 
 ```markdown
 ## When Working in This Repository
 
-1. Run `make setup` after pulling to sync dependencies and database
-2. Never commit directly to `main` - use feature branches and PRs
-3. Update `src/db/schema.sql` when changing models (authoritative source)
-4. Add integration test for any API endpoint change
-5. Run `make lint` before committing (black, isort, ruff, mypy)
-6. Update OpenAPI docs with `make generate-openapi` after API changes
-7. Check OAuth tokens are in `.env` before running locally
-8. Use `logger.debug()` not `print()` for debugging
-9. Test database migrations in a transaction: `alembic upgrade head && alembic downgrade -1`
-10. Review `ARCHITECTURE.md` before adding new service or model
+1. Run `make setup` after pulling (sync deps + DB)
+2. Use feature branches, never commit to `main`
+3. Update `schema.sql` when changing models (authoritative)
+4. Run `make lint` before committing
+5. Add integration test for API changes
+6. Use `logger.debug()` not `print()`
 ```
 
 **Prioritize:**
 
-- Steps that prevent common failures
-- Non-obvious workflows
-- Things that save time if done consistently
-- Critical hygiene (don't commit secrets, run tests)
+| Include | Exclude |
+|---------|---------|
+| Prevents common failures | Obvious ("write clean code") |
+| Non-obvious workflows | Team handbook content |
+| Saves time | Language advice |
 
-**Avoid:**
+---
 
-- Obvious practices ("write clean code")
-- Things covered in team handbook
-- Language-level advice ("use type hints")
+## Creation Process
 
-## Creating a CLAUDE.md: Process
+### Phase 1: Analysis (10 min)
 
-### Phase 1: Repository Analysis
+**Read:**
+1. README.md (purpose, tech stack)
+2. Entry point (app.py, main.py, index.ts)
+3. Directory tree (`tree -L 2`)
+4. Dependencies (requirements.txt, package.json)
 
-**Read these files first:**
+**Search patterns:**
 
-1. README.md - project purpose
-2. Main entry point (app.py, main.py, index.ts)
-3. Directory structure (use `tree -L 2 -I node_modules`)
-4. Package/dependency files (requirements.txt, package.json)
-5. Tests directory structure
+```bash
+rg "class.*Error" --type py    # Error handling
+rg "def.*Service"              # Service layer
+rg "@app\.(get|post)"          # Routes
+```
 
 **Identify:**
-
-- Primary language and framework
-- Key directories and their purposes
-- Entry points and important files
+- Language + framework
+- Key directories
 - Testing approach
 - Configuration method
 
-### Phase 2: Pattern Recognition
+---
 
-**Search for:**
+### Phase 2: Pattern Discovery (10 min)
 
-```bash
-# Common patterns
-rg "class.*Error" --type py          # Error handling
-rg "def.*Service" --type py          # Service layer
-rg "@app\.(get|post)" --type py      # API routes
-rg "import.*config" --type py        # Configuration
-```
-
-**Questions to answer:**
-
-- How are errors handled?
-- Where is business logic vs infrastructure code?
-- How is configuration managed?
-- What's the testing strategy?
-- Are there architectural patterns (DI, layers, etc.)?
-
-### Phase 3: Team Pattern Discovery
-
-**Review recent commits:**
+**Git history:**
 
 ```bash
 git log --oneline -20
@@ -386,168 +309,137 @@ git show HEAD~5..HEAD --name-only
 ```
 
 **Look for:**
+- Frequently changed files → Key Files section
+- Commit patterns → Anti-Patterns
+- File correlations (model + test)
 
-- File types changed frequently (scripts, configs, docs)
-- Commit message patterns (tickets, conventional commits)
-- Changed files correlation (model + schema, route + test)
+**PR reviews:**
+- Review comments → Anti-Patterns
+- CONTRIBUTING.md and edge cases in the tests → Anti-Patterns
+- "Fix" commits → Common mistakes
 
-### Phase 4: Anti-Pattern Collection
+---
 
-**Sources:**
+### Phase 3: Write (15 min)
 
-- PR review comments
-- CONTRIBUTING.md or DEVELOPMENT.md
-- git commit messages with "fix" or "oops"
-- Test edge cases (what mistakes do tests catch?)
+**Order:**
+1. Overview (requires understanding)
+2. Structure (from tree command)
+3. Architecture (from code search)
+4. Tasks (from git history)
+5. Key Files (from git stats)
+6. Anti-Patterns (from PRs)
+7. Quick Reference (from code)
+8. Checklist (distill above)
 
-### Phase 5: Write and Validate
+**Time each section:** 1-2 minutes max. If longer, simplify.
 
-**Write sections in order:**
+---
 
-1. Repository Overview (requires full understanding)
-2. Repository Structure (tree + annotations)
-3. Core Architecture (key patterns)
-4. Common Development Tasks (from git history)
-5. Key Files (frequently changed files)
-6. Anti-Patterns (from reviews and commits)
-7. Quick Reference (extracted from code)
-8. Checklist (distill from above sections)
+### Phase 4: Validate (5 min)
 
-**Validation checklist:**
+**Checklist:**
 
-- [ ] Overview is 1-3 sentences, clear purpose
-- [ ] Structure tree is 2-3 levels, annotated
-- [ ] Architecture has 3-5 key concepts with examples
-- [ ] Tasks cover 80% of common workflows
-- [ ] Key Files table has 5-10 critical files
-- [ ] Anti-Patterns are project-specific, not generic
-- [ ] Quick Reference has essential tooling/tech
-- [ ] Checklist has 5-10 actionable items
-- [ ] Total length: 150-300 lines (max 400)
-- [ ] No duplicated content from README.md
+- [ ] Overview: 2-3 sentences, clear type/purpose/tech
+- [ ] Structure: 2 levels, 5-8 directories annotated
+- [ ] Architecture: 2-3 patterns with examples
+- [ ] Tasks: 3-5 multi-step workflows
+- [ ] Key Files: 5-8 critical files
+- [ ] Anti-Patterns: 6-8 project-specific items
+- [ ] Quick Reference: 8-10 decision items
+- [ ] Checklist: 6-8 essential practices
+- [ ] Length: 150-250 lines (max 300)
+- [ ] No README duplication
 
-## Domain-Specific Patterns
+---
 
-### Web Applications
+## Domain Quick Patterns
+
+### Web Apps
 
 ```markdown
 ## API Conventions
-
-**Endpoint format:** `/api/v1/resource`
-
-**Authentication:** JWT in `Authorization: Bearer <token>` header
-
-**Error responses:**
-```json
-{
-  "error": "RESOURCE_NOT_FOUND",
-  "message": "Task with id=123 not found",
-  "timestamp": "2024-01-15T10:30:00Z"
-}
-```
-
-**Rate limiting:** 100 requests/minute per user
+Endpoints: `/api/v1/resource`
+Auth: JWT in `Authorization: Bearer <token>`
+Errors: `{"error": "CODE", "message": "...", "timestamp": "..."}`
 ```
 
 ### CLI Tools
 
 ```markdown
-## CLI Commands
-
-**Structure:** `appname [global-opts] command [args]`
-
-**Global options:**
-- `--config PATH`: Override default config location
-- `--verbose, -v`: Enable debug logging
-- `--format json|text`: Output format
-
-**Testing CLI:**
-```bash
-python -m src.cli --help
-python -m src.cli sync --dry-run
-```
+## CLI Structure
+Pattern: `app [global-opts] command [args]`
+Options: `--config`, `--verbose`, `--format json|text`
 ```
 
-### Libraries/Packages
+### Libraries
 
 ```markdown
 ## Public API
-
-**Stable (do not change):**
-- `Client` class constructor signature
-- `process()` method return type
-- Error classes in `exceptions.py`
-
-**Internal (can change):**
-- `_process_internal()` methods
-- `utils/` module functions
-
-**Deprecation:** Mark with `warnings.warn()`, remove after 2 major versions.
+Stable: `Client()`, `process()`, `exceptions.py`
+Internal: `_private()`, `utils/`
+Deprecation: `warnings.warn()` → remove after 2 versions
 ```
 
 ### Data Pipelines
 
 ```markdown
-## Pipeline Architecture
-
-**Stages:** Extract → Transform → Load (ETL)
-
-**Idempotency:** All stages can rerun safely. Use `upsert` not `insert`.
-
-**Failure handling:** Each stage logs progress to `pipeline_runs` table.
-Resume from last successful stage with `--resume-from=transform`.
-
-**Monitoring:** Check `pipeline_runs` table for failures:
-```sql
-SELECT * FROM pipeline_runs
-WHERE status = 'FAILED'
-ORDER BY started_at DESC;
-```
+## Pipeline
+Stages: Extract → Transform → Load
+Idempotency: Use `upsert` not `insert`
+Resume: `--resume-from=transform`
+Monitoring: check `pipeline_runs` for failures
 ```
 
-## Anti-Patterns in CLAUDE.md Files
+---
+
+## Anti-Patterns
 
 | Don't | Do |
 |-------|-----|
-| Duplicate README.md content | Reference README, add details not in public docs |
-| Explain the programming language | Explain project-specific patterns |
-| Include full code examples (>15 lines) | Link to actual file: "See `src/core/processor.py:45-60`" |
-| Document every file | Document 5-10 most critical files |
-| Write generic development advice | Write project-specific workflows |
-| Create without reading code | Analyze repository first (Phase 1-4) |
-| Skip validation checklist | Check all 9 validation items |
-| Exceed 400 lines | Target 150-300 lines, max 400 |
-| Use passive voice ("can be done") | Use imperative ("Do X") |
-| Include outdated information | Add date to sections that may become stale |
+| Duplicate README content | Add internal details, reference README |
+| Explain language basics | Explain project patterns |
+| Show >15 line examples | Link to file with line numbers |
+| Document every file | Document 5-8 critical files only |
+| Write generic advice | Write project-specific workflows |
+| Skip repository analysis | Complete Phases 1-2 first |
+| Exceed 300 lines | Target 150-250, max 300 |
+| Use passive voice | Use imperative ("Use X") |
+
+---
 
 ## Quick Reference
 
 | Aspect | Standard |
 |--------|----------|
-| Target length | 150-300 lines (max 400) |
-| Structure | 8 required sections |
-| Code examples | 5-15 lines max, prefer links for longer |
-| Update frequency | After architectural changes |
-| Validation | 9-item checklist before finalizing |
-| Focus | Project-specific patterns, not general advice |
-| Tone | Imperative ("Use X"), not passive ("X can be used") |
-| File location | Repository root: `CLAUDE.md` |
+| Target length | 150-250 lines (max 300) |
+| Required sections | 8 (in specific order) |
+| Code examples | 5-10 lines max |
+| Key files | 5-8 files |
+| Anti-patterns | 6-8 items |
+| Quick reference | 8-10 items |
+| Checklist | 6-8 items |
+| Update frequency | After architecture changes |
+| Creation time | ~40 minutes (10+10+15+5) |
+| File location | Repository root |
+
+---
 
 ## When Creating CLAUDE.md Files
 
-1. Analyze repository structure (Phase 1): README, entry points, directory tree
-2. Identify patterns (Phase 2): Search for common class names, imports, patterns
-3. Review git history (Phase 3): Frequent file changes, commit patterns
-4. Collect anti-patterns (Phase 4): PR comments, fix commits, test edge cases
-5. Write sections in order: Overview → Structure → Architecture → Tasks → Anti-Patterns
-6. Keep examples under 15 lines (link to files for longer examples)
-7. Focus on project-specific patterns, not language basics
-8. Validate against 9-item checklist
-9. Keep total length under 400 lines (target 150-300)
-10. Update after major architectural changes or pattern evolution
+1. Run repository analysis: README, tree, dependencies, git log
+2. Search code patterns: errors, services, routes, config
+3. Review git history: frequent files, commit patterns, PR reviews
+4. Write 8 sections in order (Overview → Checklist)
+5. Keep examples 5-10 lines, link if longer
+6. Focus on project-specific patterns, not language basics
+7. Validate: 10-item checklist, target 150-250 lines
+8. Update after major architectural changes
+
+---
 
 ## See Also
 
-- AGENTS_README.md for documenting projects publicly
-- AGENTS_ADR.md for architectural decision records
-- AGENTS_TEMPLATE.md for creating new template types
+- AGENTS_README.md for public documentation
+- AGENTS_ADR.md for architectural decisions
+- AGENTS_TEMPLATE.md for creating templates

@@ -25,12 +25,8 @@ agents-templates/
 │   ├── AGENTS_ADR.md             # Architecture Decision Records
 │   ├── AGENTS_ADR_RESEARCH.md    # ADR research methodology
 │   ├── AGENTS_TECH_RESEARCH.md   # Technology evaluation and research
-│   ├── AGENTS_TEMPLATE.md        # Meta-template for creating templates (V1)
-│   ├── AGENTS_TEMPLATE_V2.md     # Optimized meta-template (V2, recommended)
-│   ├── AGENTS_CLAUDE_MD.md       # Guidelines for creating CLAUDE.md files (V1)
-│   ├── AGENTS_CLAUDE_MD_V2.md    # Optimized CLAUDE.md creation (V2, recommended)
-│   ├── TEMPLATE_V2_MIGRATION.md  # Migration guide from V1 to V2
-│   └── CLAUDE_MD_V2_COMPARISON.md # CLAUDE.md V1 vs V2 comparison
+│   ├── AGENTS_TEMPLATE.md        # Meta-template for creating templates
+│   └── AGENTS_CLAUDE_MD.md       # Guidelines for creating CLAUDE.md files
 ├── examples/            # Reference implementations
 │   ├── python-sample/
 │   ├── cli-sample/
@@ -60,48 +56,38 @@ Templates follow a strict structure to maximize AI effectiveness:
 Every template MUST include:
 - **Project Structure**: Directory layout with explanations
 - **Core sections** (3-5): Main guidelines for the domain
-- **Anti-Patterns**: "Don't | Do" table with 8-12 common mistakes
+- **Anti-Patterns**: "Don't | Do" table with 6-10 common mistakes
 - **Quick Reference**: Summary table of key decisions
 - **Checklist**: "When Working on [TYPE] Projects" with 5-10 essential practices
 
-Target length: 250-300 lines (max 400)
+Target length: 250-350 lines (max 400)
 
 ### Creating New Templates
 
-**Use AGENTS_TEMPLATE_V2.md for new templates** (optimized version with efficiency metrics).
-
-The V2 process is streamlined to 65 minutes total:
+Follow AGENTS_TEMPLATE.md. The process takes about 65 minutes:
 1. **Scope** (5 min): Define domain, problems solved, target length
 2. **Research** (20 min): Time-boxed research of official docs, examples, common mistakes
 3. **Structure** (5 min): Create outline with 6 required sections
 4. **Write** (30 min): One example per concept, tables over prose
-5. **Validate** (5 min): 10-item checklist for quality assurance
+5. **Validate** (5 min): checklist for quality assurance
 
-**V2 Key Improvements:**
-- Target length: 250-350 lines (V1 allowed up to 400)
-- Examples: 1-2 per concept (V1 showed 4-6 variants)
-- Decision tables instead of prose explanations
-- Built-in efficiency metrics
-- Clearer mandatory vs optional guidance
-- Read time: <10 minutes (V1 was ~15 minutes)
-
-See TEMPLATE_V2_MIGRATION.md for converting existing V1 templates to V2.
+Use 1-2 examples per concept, and decision tables instead of prose.
 
 ## Common Development Tasks
 
 ### Adding a New Template
 
-1. Research the domain thoroughly using **AGENTS_TEMPLATE_V2.md** as guide (recommended)
+1. Research the domain thoroughly using **AGENTS_TEMPLATE.md** as guide
 2. Check existing templates for overlaps (review all AGENTS_*.md files)
-3. Create `AGENTS_[TYPE].md` following the V2 structure (6 required sections)
-4. Validate against 10-item checklist in AGENTS_TEMPLATE_V2.md
+3. Create `AGENTS_[TYPE].md` following its structure (6 required sections)
+4. Validate against the checklist in AGENTS_TEMPLATE.md
 5. Check efficiency metrics: 250-350 lines, 1-2 examples/concept, <10 min read time
 6. Create example in `examples/[type]-sample/`
 7. Update README.md and CLAUDE.md to list the new template
 
 ### Creating a CLAUDE.md File
 
-1. Use **AGENTS_CLAUDE_MD_V2.md** as guide (recommended - 50% faster)
+1. Use **AGENTS_CLAUDE_MD.md** as guide
 2. Follow 4-phase process (Analysis → Pattern Discovery → Write → Validate)
 3. Target 150-250 lines (max 300) for optimal results
 4. Document 2-3 key architectural patterns with 5-10 line examples
@@ -131,13 +117,10 @@ Examples should:
 
 | File | Purpose | When to Reference |
 |------|---------|-------------------|
-| AGENTS_TEMPLATE_V2.md | **Recommended:** Optimized meta-template with efficiency metrics | Creating any new AGENTS_*.md file |
-| AGENTS_TEMPLATE.md | Original meta-template (V1) | Reference for comparison, use V2 for new templates |
-| AGENTS_CLAUDE_MD_V2.md | **Recommended:** Optimized CLAUDE.md creation (50% faster) | Creating repository context for Claude Code |
-| AGENTS_CLAUDE_MD.md | Original CLAUDE.md guidelines (V1) | Reference for comparison, use V2 for new files |
+| AGENTS_TEMPLATE.md | Meta-template: structure, process and checklist | Creating any new AGENTS_*.md file |
+| AGENTS_CLAUDE_MD.md | How to write a CLAUDE.md | Creating repository context for Claude Code |
 | AGENTS_COMMON.md | Cross-cutting patterns (error handling, security, performance, testing, observability) | When any template needs shared implementation patterns |
 | AGENTS_ADR_RESEARCH.md | Research methodology for architectural decisions | Writing ADRs with proper research and analysis |
-| TEMPLATE_V2_MIGRATION.md | V1 to V2 migration guide with optimization strategies | Converting existing templates to V2 |
 | CONTRIBUTING.md | Contribution guidelines | Before adding new content |
 | README.md | Repository overview | Understanding project scope |
 
@@ -243,7 +226,7 @@ Since this is a documentation/template repository, "testing" means:
 |--------|----------|
 | Template length | 250-300 lines (max 400) |
 | Code examples per template | Minimum 5 |
-| Anti-patterns table | 8-12 items |
+| Anti-patterns table | 6-10 items |
 | Example code | Under 100 lines, runnable |
 | Writing style | Direct commands, no fluff |
 | Structure validation | Use AGENTS_TEMPLATE.md checklist |
@@ -254,7 +237,7 @@ Since this is a documentation/template repository, "testing" means:
 1. Read AGENTS_TEMPLATE.md completely before creating new templates
 2. Check CONTRIBUTING.md for current guidelines
 3. Review existing templates for patterns and overlaps (check for 50%+ overlap)
-4. Follow the 5-phase process for new templates (Research → Question → Structure → Write → Validate)
+4. Follow the 5-phase process for new templates (Scope → Research → Structure → Write → Validate)
 5. Maintain consistency with existing templates
 6. Add "See Also" cross-references to related templates
 7. Reference AGENTS_COMMON.md for shared patterns instead of duplicating

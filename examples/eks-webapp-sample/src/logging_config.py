@@ -4,9 +4,14 @@ Logs to STDOUT in JSON format for Kubernetes.
 """
 import logging
 import json
-from datetime import datetime
+import sys
+from datetime import datetime, timezone
 
 from .config import Config
+
+
+# What every log record has. Anything else came from extra={...}.
+_STANDARD = set(logging.makeLogRecord({}).__dict__) | {"message", "asctime"}
 
 
 class JSONFormatter(logging.Formatter):
@@ -14,7 +19,7 @@ class JSONFormatter(logging.Formatter):
 
     def format(self, record):
         log_data = {
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "level": record.levelname,
             "message": record.getMessage(),
             "service": Config.SERVICE_NAME,
@@ -22,14 +27,15 @@ class JSONFormatter(logging.Formatter):
         }
 
         # Add extra fields if present
-        if hasattr(record, "extra"):
-            log_data.update(record.extra)
+        for key, value in record.__dict__.items():
+            if key not in _STANDARD:
+                log_data.setdefault(key, value)
 
         # Add exception if present
         if record.exc_info:
             log_data["exception"] = self.formatException(record.exc_info)
 
-        return json.dumps(log_data)
+        return json.dumps(log_data, default=str)
 
 
 def setup_logging():
@@ -38,7 +44,7 @@ def setup_logging():
     Kubernetes will collect logs from STDOUT/STDERR.
     """
     # Create handler for STDOUT
-    handler = logging.StreamHandler()
+    handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(JSONFormatter())
 
     # Configure root logger

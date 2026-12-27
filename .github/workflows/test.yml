@@ -1,0 +1,27 @@
+name: Test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to a commit, because a tag can be moved
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements-dev.txt
+        working-directory: examples/eks-webapp-sample
+      - run: pytest
+        working-directory: examples/eks-webapp-sample
+      - run: docker build -t sample . && docker run -d --name sample -p 8000:8000 sample
+        working-directory: examples/eks-webapp-sample
+      - name: The image starts as a non-root user
+        run: curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/health || { docker logs sample; exit 1; }

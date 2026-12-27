@@ -44,14 +44,14 @@ Use multi-stage builds for smaller images:
 
 ```dockerfile
 # Build stage
-FROM node:18-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 COPY . .
 
 # Production stage
-FROM node:18-alpine
+FROM node:24-alpine
 WORKDIR /app
 COPY --from=build /app .
 USER node
@@ -68,16 +68,17 @@ CMD ["node", "src/index.js"]
 **Python example:**
 
 ```dockerfile
-FROM python:3.11-slim AS build
+FROM python:3.14-slim AS build
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m venv /venv && /venv/bin/pip install --no-cache-dir -r requirements.txt
 
-FROM python:3.11-slim
+FROM python:3.14-slim
 WORKDIR /app
-COPY --from=build /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=build /venv /venv
+ENV PATH=/venv/bin:$PATH
 COPY src/ ./src/
-USER nobody
+USER 65534
 EXPOSE 8000
 CMD ["python", "-m", "uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
@@ -487,7 +488,7 @@ def handle_request():
 
 | Aspect | Implementation |
 |--------|---------------|
-| Run as non-root | `USER node` or `USER nobody` in Dockerfile |
+| Run as non-root | `USER node` or `USER 65534` in Dockerfile |
 | Read-only filesystem | `readOnlyRootFilesystem: true` in securityContext |
 | Drop capabilities | `drop: ["ALL"]` in securityContext |
 | Scan images | Use Trivy or Snyk in CI/CD |
@@ -566,7 +567,7 @@ Before deploying:
 |-------|-----|
 | Store state in containers | Use external databases/caches (stateless apps) |
 | Use `latest` image tag | Use semantic versions (1.0.0, 1.1.0) |
-| Run as root user | Use `USER node` or `USER nobody` |
+| Run as root user | Use `USER node` or `USER 65534` |
 | Log to files | Log to STDOUT/STDERR (Kubernetes collects) |
 | Hardcode configuration | Use environment variables and ConfigMaps |
 | Skip health checks | Implement /health and /ready endpoints |

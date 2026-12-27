@@ -2,15 +2,12 @@
 Simple API application ready for EKS deployment.
 Follows 12-factor app principles.
 """
-import logging
-import signal
-import sys
+import time
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import JSONResponse
 from prometheus_client import Counter, Histogram, generate_latest
-from fastapi import Response
 
 from .config import Config
 from .logging_config import setup_logging
@@ -29,20 +26,8 @@ request_duration = Histogram(
     'HTTP request duration'
 )
 
-# Graceful shutdown flag
+# Set once uvicorn has caught SIGTERM and finished the open requests
 shutdown_flag = False
-
-
-def graceful_shutdown(signum, frame):
-    """Handle SIGTERM for zero-downtime deployments."""
-    global shutdown_flag
-    logger.info("Received SIGTERM, initiating graceful shutdown...")
-    shutdown_flag = True
-    # Kubernetes gives 30 seconds before SIGKILL
-    sys.exit(0)
-
-
-signal.signal(signal.SIGTERM, graceful_shutdown)
 
 
 @asynccontextmanager
@@ -50,6 +35,8 @@ async def lifespan(app: FastAPI):
     """Startup and shutdown events."""
     logger.info("Application starting up", extra={"config": Config.to_dict()})
     yield
+    global shutdown_flag
+    shutdown_flag = True
     logger.info("Application shutting down")
 
 
@@ -63,15 +50,17 @@ app = FastAPI(
 @app.middleware("http")
 async def log_requests(request, call_next):
     """Log all requests with metrics."""
-    import time
     start_time = time.time()
 
     response = await call_next(request)
 
     duration = time.time() - start_time
+    # The route, not the address: every new label value uses memory for good, so
+    # /api/items/1, /api/items/2, ... or made-up paths could exhaust it.
+    route = request.scope.get("route")
     request_count.labels(
-        method=request.method,
-        endpoint=request.url.path,
+        method=request.method if route else "other",
+        endpoint=route.path if route else "unmatched",
         status=response.status_code
     ).inc()
     request_duration.observe(duration)
@@ -162,7 +151,7 @@ async def list_items():
 @app.get("/api/items/{item_id}")
 async def get_item(item_id: int):
     """Get single item by ID."""
-    if item_id > 3:
+    if not 1 <= item_id <= 3:
         raise HTTPException(status_code=404, detail="Item not found")
 
     return {"id": item_id, "name": f"Item {item_id}"}

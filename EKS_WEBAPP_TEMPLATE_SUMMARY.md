@@ -287,17 +287,18 @@ Created AGENTS_EKS_WEBAPP.md template for building simple, production-ready web 
 
 ```dockerfile
 # Build stage - install dependencies
-FROM python:3.11-slim AS build
+FROM python:3.14-slim AS build
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir --user -r requirements.txt
+RUN python -m venv /venv && /venv/bin/pip install --no-cache-dir -r requirements.txt
 
 # Production stage - minimal image
-FROM python:3.11-slim
+FROM python:3.14-slim
 WORKDIR /app
-COPY --from=build /root/.local /root/.local
+COPY --from=build /venv /venv
+ENV PATH=/venv/bin:$PATH
 COPY src/ ./src/
-USER nobody  # Non-root user
+USER 65534  # nobody; Kubernetes needs the number for runAsNonRoot
 EXPOSE 8000
 CMD ["python", "-m", "uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
@@ -366,7 +367,7 @@ readinessProbe:
 class JSONFormatter(logging.Formatter):
     def format(self, record):
         return json.dumps({
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "level": record.levelname,
             "message": record.getMessage(),
             "service": "eks-webapp",

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 - EKS Sample Fixes
+
+- The sample image could not start: its packages were in `/root`, which the non-root user cannot read. The templates show the corrected Dockerfile too
+- Updated the sample's packages past their known vulnerabilities, and dropped two it did not use
+- Metrics are counted per route, so made-up addresses no longer use up memory
+- Request logs now include the method, path, status and duration, and go to STDOUT
+- Added tests for the sample, run on every push, and the MIT license file the README refers to
+
 ## 2026-12-27 - One Version of Each Meta Template
 
 - `AGENTS_TEMPLATE.md` and `AGENTS_CLAUDE_MD.md` now hold the V2 text, plus the parts of V1 that V2 had dropped: questions to ask first, the test with a task, and common problems
